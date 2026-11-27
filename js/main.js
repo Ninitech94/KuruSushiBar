@@ -282,17 +282,36 @@
     });
   }
 
-  /* ---------- Galerija: uvećanje ---------- */
+  /* ---------- Galerija: uvećanje, strelice i prevlačenje ---------- */
   const dialog = $('[data-lightbox-dialog]');
   if (dialog && typeof dialog.showModal === 'function') {
     const img = $('[data-lightbox-img]', dialog);
-    $$('[data-lightbox]').forEach((btn) => btn.addEventListener('click', () => {
+    const shots = $$('[data-lightbox]');
+    let index = 0;
+    const show = (i) => {
+      index = (i + shots.length) % shots.length;
+      const btn = shots[index];
       img.src = btn.dataset.lightbox;
       img.alt = $('img', btn).alt;
-      dialog.showModal();
-    }));
+    };
+    shots.forEach((btn, i) => btn.addEventListener('click', () => { show(i); dialog.showModal(); }));
     $('[data-lightbox-close]', dialog).addEventListener('click', () => dialog.close());
+    $('[data-lightbox-prev]', dialog).addEventListener('click', () => show(index - 1));
+    $('[data-lightbox-next]', dialog).addEventListener('click', () => show(index + 1));
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    let startX = null;
+    img.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    img.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+    dialog.addEventListener('close', () => shots[index].focus());
   }
 
   /* ---------- Godina u footeru ---------- */

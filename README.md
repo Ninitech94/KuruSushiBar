@@ -10,13 +10,18 @@ Lokalno: `npx serve .` ili `python -m http.server` (fontovi se ne učitavaju pre
 - `css/style.css`: boje i pisma iz vizuelnog identiteta (#FBF0DF, #A90002, #241F20, Inter + Times New Roman).
 - `js/main.js`: izbor jezika, dan u hero rečenici, oči koje prate kursor, „gde se mota“ za ekipu, galerija, meni na telefonu.
 - `js/i18n.js`: svi prevodi (EN, SR, RU).
-- `img/`: ilustracija gospode (vektorizovana), OG slika, logo. `img/galerija/`: privremene fotke sa Instagrama.
+- `img/`: ilustracija gospode (vektorizovana), OG slika, logo. `img/galerija/`: fotke za galeriju, svaka u dve veličine (`-800.jpg` za mrežu, `-1600.jpg` za uvećanje), bez EXIF podataka.
 - `fonts/`: self-hosted Inter i Tinos (zamena za Times na Androidu), latinica i ćirilica.
 
 ## Šta još treba
 
-- [ ] Prave fotografije za galeriju (`img/galerija/`)
 - [x] Domen: kuru.rs (Loopia), hosting na Netlify-u
+
+## Nova fotka u galeriji
+
+1. Napravi `ime-800.jpg` (širina 800 px) i `ime-1600.jpg` (duža strana 1600 px) i stavi ih u `img/galerija/`.
+2. U `index.html` kopiraj jedan `<li class="tile tile--photo">` i promeni putanje i ključ `g.ime`.
+3. U `js/i18n.js` dodaj `"g.ime"` sa opisom fotke na sva tri jezika (to je alt tekst).
 
 ## Jezici
 
