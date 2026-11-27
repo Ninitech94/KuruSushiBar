@@ -16,7 +16,7 @@ Lokalno: `npx serve .` ili `python -m http.server` (fontovi se ne učitavaju pre
 ## Šta još treba
 
 - [ ] Prave fotografije za galeriju (`img/galerija/`)
-- [ ] Domen + apsolutni URL za `og:image`
+- [x] Domen: kuru.rs (Loopia), hosting na Netlify-u
 
 ## Jezici
 
